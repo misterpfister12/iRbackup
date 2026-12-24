@@ -1,0 +1,13 @@
+dist/
+obj/
+.vs/
+*.user
+
+# Never publish private data
+*.irbackup
+*.zip
+settings.json
+*_Programme.txt
+*_Programs.txt
+*_Prüfbericht_*.txt
+*_Report_*.txt

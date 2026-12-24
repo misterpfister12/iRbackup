@@ -1,0 +1,36 @@
+name: Test result
+description: You have backed up and restored a program
+title: "Test: "
+labels: ["test result"]
+body:
+  - type: markdown
+    attributes:
+      value: "**Never attach a backup or a program list.** They can contain login names and other private data. English and German are both fine."
+  - type: input
+    id: program
+    attributes:
+      label: Program, version and hardware
+      placeholder: "e.g. Fanatec App 2.x with a CSL DD"
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Backup and restore worked, the program uses the restored settings
+        - Backup worked, restore not tested
+        - It did not work
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: iRbackup version
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What did you change before restoring, and what came back?

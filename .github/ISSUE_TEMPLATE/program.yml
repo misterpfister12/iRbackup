@@ -1,0 +1,27 @@
+name: Program or storage location
+description: A program is missing, or its files are stored somewhere else
+title: "Program: "
+labels: ["storage location"]
+body:
+  - type: markdown
+    attributes:
+      value: "**Never attach a backup or a program list.** They can contain login names and other private data. English and German are both fine."
+  - type: input
+    id: program
+    attributes:
+      label: Program and version
+    validations:
+      required: true
+  - type: textarea
+    id: folder
+    attributes:
+      label: Folder and files
+      description: Where are the settings stored? Replace your user name.
+      placeholder: "%APPDATA%\\Program\\settings.json"
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Section from the inspection report (optional)
+      description: Please check it for private data first.
