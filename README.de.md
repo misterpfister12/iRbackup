@@ -7,15 +7,17 @@ iRbackup sichert die Einstellungen von iRacing und den Programmen darum herum un
 
 🇬🇧 [English version](README.md) · [Liste der Programme mit Teststand](README.md#supported-programs)
 
-## EXE erstellen
+## Herunterladen
 
-Einen fertigen Download gibt es noch nicht. Ein Befehl genügt, und ausser Windows 11 braucht es nichts, weil der Compiler zum enthaltenen .NET Framework gehört:
+**[iRbackup.exe herunterladen](../../releases)** und starten, eine Installation ist nicht nötig. Die EXE ist nicht signiert, deshalb kann Windows SmartScreen beim ersten Start warnen.
+
+Du kannst sie auch selbst erstellen. Ein Befehl genügt, und ausser Windows 11 braucht es nichts, weil der Compiler zum enthaltenen .NET Framework gehört:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1
 ```
 
-Das Skript führt alle Tests aus und erzeugt `dist\iRbackup.exe`. Die EXE ist nicht signiert, deshalb kann Windows SmartScreen beim ersten Start warnen.
+Das Skript führt alle Tests aus und erzeugt `dist\iRbackup.exe`.
 
 ## Benutzen
 

@@ -1,0 +1,45 @@
+# Tests and builds the EXE. A tag such as v1.3.0-preview also publishes it as a release.
+name: Release
+on:
+  push:
+    branches: ['release/**']
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # Plain git instead of an external action: this repository uses SHA-256 object names.
+      - name: Get source
+        run: |
+          git clone --quiet "https://github.com/$env:GITHUB_REPOSITORY.git" source
+          git -C source checkout --quiet $env:GITHUB_SHA
+          if ($LASTEXITCODE) { exit 1 }
+
+      - name: Test and build
+        working-directory: source
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1
+          if ($LASTEXITCODE) { exit 1 }
+          $version = (Get-Item dist\iRbackup.exe).VersionInfo.FileVersion
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -notmatch "^v$([regex]::Escape($version))(-|$)") {
+            throw "Tag $env:GITHUB_REF_NAME does not match version $version"
+          }
+
+      - name: Publish release
+        if: github.ref_type == 'tag'
+        working-directory: source
+        run: |
+          $hash = (Get-FileHash dist\iRbackup.exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  iRbackup.exe" | Set-Content dist\iRbackup.exe.sha256 -Encoding ascii
+          $notes = (Get-Content .github\release-notes.md -Raw -Encoding utf8) + "`n**SHA-256 of iRbackup.exe:** ``$hash```n"
+          [IO.File]::WriteAllText("$pwd\notes.md", $notes)
+          $options = @('--title', "iRbackup $($env:GITHUB_REF_NAME.TrimStart('v'))", '--notes-file', 'notes.md', '--verify-tag')
+          if ($env:GITHUB_REF_NAME -match '-') { $options += '--prerelease' }
+          gh release create $env:GITHUB_REF_NAME dist\iRbackup.exe dist\iRbackup.exe.sha256 --repo $env:GITHUB_REPOSITORY @options
+          if ($LASTEXITCODE) { exit 1 }

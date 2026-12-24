@@ -23,13 +23,15 @@ iRbackup backs up and restores the settings of iRacing and the programs around i
 
 ## Getting started
 
-There is no download yet, so you build the EXE yourself. This takes one command and needs nothing but Windows 11, because the compiler is part of the included .NET Framework:
+**[Download iRbackup.exe](../../releases)** and start it. There is no installer. The EXE is not signed, so Windows SmartScreen may warn on first start.
+
+You can also build it yourself. This takes one command and needs nothing but Windows 11, because the compiler is part of the included .NET Framework:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1
 ```
 
-The script runs all tests and then creates `dist\iRbackup.exe`. The EXE is not signed, so Windows SmartScreen may warn on first start.
+The script runs all tests and then creates `dist\iRbackup.exe`.
 
 1. **Back up:** choose the backup folder, check the ticks, click **Create backup**.
 2. **Restore:** choose a backup, tick the programs, click **Restore selected**. Install the same program versions first.

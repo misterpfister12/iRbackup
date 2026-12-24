@@ -1,0 +1,21 @@
+> [!WARNING]
+> **Very early preview.** This project only started on 24 December 2026. No program has passed a full backup-and-restore test on a real PC yet. Always keep a second backup.
+
+Download **iRbackup.exe** below and start it. There is no installer. It needs Windows 11.
+
+The EXE is not signed, so Windows SmartScreen may warn on first start. It was built and tested by GitHub directly from the source code of this version.
+
+## What it can do
+
+- Back up and restore iRacing and up to 39 companion programs, each ticked separately
+- Encrypt backups with a password (**a forgotten password cannot be recovered**)
+- Export single wheelbase and pedal profiles, e.g. Simucube and Fanatec
+- English and German
+
+## Please help testing
+
+Fanatec, MOZA, Asetek, Simagic and other hardware cannot be tested by the maintainer. Please report your result with the **Test result** form under Issues. Never attach a backup or a program list, because they can contain private data.
+
+---
+
+🇩🇪 **Sehr frühe Vorschau.** `iRbackup.exe` unten herunterladen und starten, eine Installation ist nicht nötig. Windows kann beim ersten Start warnen, weil die EXE nicht signiert ist. Bitte immer ein zweites Backup behalten. Ein vergessenes Passwort lässt sich nicht wiederherstellen. Testergebnisse sind sehr willkommen, auch auf Deutsch.
