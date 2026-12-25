@@ -27,6 +27,7 @@ Das Skript führt alle Tests aus und erzeugt `dist\iRbackup.exe`.
 - **Profile weitergeben:** zeigt einzelne Profile von Lenkradbasis und Pedalen, z. B. Simucube und Fanatec, und kopiert die gewählten in einen Ordner.
 - **Programm an einem anderen Ort:** «Ordner …» öffnen und den richtigen Ordner angeben. Er gilt für Sichern und Wiederherstellen.
 - **Programmliste:** Neben jedem Backup liegt `…_Programme.txt` mit allen installierten Programmen und Versionen. Bei verschlüsselten Backups stehen Login-Namen nur im Backup selbst; «Programmliste …» zeigt sie an.
+- **Keine Sicherung nötig:** Bei Online-Diensten wie Garage 61, VRS One, Coach Dave Delta, Trading Paints und iTelemetry erfasst die Programmliste nur Installation, Version und, wenn lesbar, den Login-Namen. Wer lokale Einstellungen wie VRS-Overlays behalten will, kann sie trotzdem ankreuzen.
 - **Sprache:** Deutsch bei deutschem Windows, sonst Englisch. Umschalten unten rechts mit DE / EN.
 
 ## iRacing im Detail

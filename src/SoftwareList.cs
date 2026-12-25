@@ -63,6 +63,7 @@ namespace IRacingBackup
         /// <summary>Begründung statt eines blossen «nein».</summary>
         private static string WhyNot(List<PartScan> parts, PathResolver resolver)
         {
+            if (parts[0].App.NoBackupNeeded) return L.T("Keine Sicherung nötig (nur Installation und Login erfasst)", "No backup needed (only installation and login recorded)");
             if (parts.Any(p => p.Files > 0)) return L.T("Keine Sicherung nötig (nicht angekreuzt)", "No backup needed (not ticked)");
             return parts.SelectMany(p => p.Part.Locations).All(l => resolver.IsUnset(l.Template))
                 ? L.T("Keine Sicherung möglich (Speicherort noch nicht bekannt)", "No backup possible (storage location not known yet)")

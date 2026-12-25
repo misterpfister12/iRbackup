@@ -35,6 +35,8 @@ namespace IRacingBackup
         public string Name;
         /// <summary>true, sobald die Ordner an einer echten Installation geprüft wurden.</summary>
         public bool Verified;
+        /// <summary>Online-Dienste, deren Daten im Konto liegen: Installation und Login genügen. Sichern bleibt möglich, ist aber nicht vorgewählt.</summary>
+        public bool NoBackupNeeded;
         /// <summary>Prozessnamen ohne .exe, die vor Sicherung und Wiederherstellung beendet sein sollen.</summary>
         public string[] Processes;
         /// <summary>Regex auf den Anzeigenamen unter «Installierte Apps».</summary>

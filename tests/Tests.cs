@@ -861,6 +861,23 @@ namespace IRacingBackup.Tests
             }
         }
 
+        public static void Online_Dienste_nur_mit_Installation_und_Login()
+        {
+            using (var s = new Sandbox())
+            {
+                s.Put(@"Documents\VrsOne\settings.json", "{\"username\":\"testfahrer\",\"token\":\"GEHEIM\"}"); s.Put(@"Roaming\garage61-install\config", "email=test@example.invalid\n");
+                foreach (AppDefinition app in Catalog.Apps.Where(a => a.NoBackupNeeded)) Equal(false, app.Parts.Any(p => p.DefaultOn));
+                Equal("delta,garage61,itelemetry,tradingpaints,vrs", string.Join(",", Catalog.Apps.Where(a => a.NoBackupNeeded).Select(a => a.Id).OrderBy(i => i, StringComparer.Ordinal)));
+                List<PartScan> scan = Detector.Scan(s.Backup, CancellationToken.None);
+                string text = SoftwareList.Build(s.Backup, new string[0], new InstalledApp[0], scan, "x", true);
+                Equal(true, text.Contains("nur Installation und Login erfasst")); Equal(false, text.Contains("GEHEIM"));
+                Equal(true, text.Contains("testfahrer")); Equal(true, text.Contains("test@example.invalid"));
+                // Von Hand angekreuzt und aus alten Backups geht es weiterhin.
+                string zip = s.Save("vrs").ZipPath; s.Put(@"Documents\VrsOne\settings.json", "neu");
+                s.Load(zip, "vrs"); Equal(true, s.Get(@"Documents\VrsOne\settings.json").Contains("testfahrer"));
+            }
+        }
+
         public static void Katalog_hat_eindeutige_IDs()
         {
             List<BackupPart> parts = Catalog.Apps.SelectMany(a => a.Parts).ToList();

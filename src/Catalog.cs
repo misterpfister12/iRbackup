@@ -16,7 +16,7 @@ namespace IRacingBackup
     /// </summary>
     public static class Catalog
     {
-        public const string Date = "24.12.2026";
+        public const string Date = "25.12.2026";
         public const string LiveriesId = "iracing.liveries";
 
         private static readonly string[] SimHubSettings =
@@ -475,12 +475,13 @@ namespace IRacingBackup
             // Ordner geprüft am 24.12.2026 an Version 6.4.2. Setups selbst liegen im Setup-Ordner von iRacing.
             new AppDefinition
             {
-                Id = "delta", Name = "Coach Dave Delta", Verified = true,
+                Id = "delta", Name = "Coach Dave Delta", Verified = true, NoBackupNeeded = true,
                 Processes = new[] { "Coach Dave Delta" },
                 UninstallPattern = @"^Coach Dave", SearchPattern = "coach ?dave",
+                LoginFiles = new[] { Loc("", @"{Roaming}\Coach Dave Delta", new[] { "*.json" }, null), Loc("", @"{Profile}", new[] { ".coachdavedelta.settings.json" }, null) },
                 Parts = new[]
                 {
-                    Part("delta", "Einstellungen", "Settings", true,
+                    Part("delta", "Einstellungen", "Settings", false,
                         Loc("roaming", @"{Roaming}\Coach Dave Delta", null, BrowserCache.Concat(new[] { @"**\Network" }).ToArray()),
                         // Diese beiden laut coachdaveacademy.com, Help Centre FAQ; ältere Versionen
                         Loc("roaming-old", @"{Roaming}\CoachDaveDelta", null, BrowserCache.Concat(new[] { @"**\Network" }).ToArray()),
@@ -491,13 +492,13 @@ namespace IRacingBackup
             // Quelle: help.tradingpaints.com, «Downloader error messages». Die Liveries selbst gehören zu iRacing.
             new AppDefinition
             {
-                Id = "tradingpaints", Name = "Trading Paints", Verified = true,
+                Id = "tradingpaints", Name = "Trading Paints", Verified = true, NoBackupNeeded = true,
                 Processes = new[] { "Trading Paints", "TradingPaints" },
                 UninstallPattern = @"^Trading ?Paints", SearchPattern = "trading ?paints|rhinode",
                 LoginFiles = new[] { Loc("", @"{Roaming}\TradingPaints Downloader", new[] { "*.xml" }, null) },
                 Parts = new[]
                 {
-                    Part("tradingpaints", "Einstellungen", "Settings", true,
+                    Part("tradingpaints", "Einstellungen", "Settings", false,
                         Loc("roaming", @"{Roaming}\TradingPaints Downloader", new[] { "*.xml", "*.json", "*.ini" }, null))
                 }
             },
@@ -505,13 +506,14 @@ namespace IRacingBackup
             // Ordner laut Prüfbericht vom 24.12.2026. state.db kann die Anmeldung enthalten.
             new AppDefinition
             {
-                Id = "garage61", Name = "Garage 61", Verified = true,
+                Id = "garage61", Name = "Garage 61", Verified = true, NoBackupNeeded = true,
                 Processes = new[] { "garage61-agent*", "garage61-launcher" },
                 UninstallPattern = @"^Garage ?61", SearchPattern = "garage ?-?61",
                 VersionNames = Loc("", @"{Roaming}\garage61", new[] { "garage61-agent-*.exe" }, null),
+                LoginFiles = new[] { Loc("", @"{Roaming}\garage61-install", new[] { "config" }, null) }, // state.db nicht: kann Tokens enthalten
                 Parts = new[]
                 {
-                    Part("garage61", "Einstellungen des Agents", "Agent settings", true,
+                    Part("garage61", "Einstellungen des Agents", "Agent settings", false,
                         Loc("roaming", @"{Roaming}\garage61", new[] { "state.db", "state.db-wal", "state.db-shm" }, null),
                         Loc("install", @"{Roaming}\garage61-install", new[] { "config" }, null),
                         Loc("own", @"{Choose}\Garage 61", null, BrowserCache)),
@@ -520,12 +522,13 @@ namespace IRacingBackup
             },
             new AppDefinition
             {
-                Id = "vrs", Name = "Virtual Racing School (VRS One)", Verified = true,
+                Id = "vrs", Name = "Virtual Racing School (VRS One)", Verified = true, NoBackupNeeded = true,
                 Processes = new[] { "VrsOne", "VRS-TelemetryLogger" },
                 UninstallPattern = @"^VRS\b|^Virtual ?Racing ?School", SearchPattern = "^vrs|virtual ?racing ?school",
+                LoginFiles = new[] { Loc("", @"{Documents}\VrsOne", new[] { "settings.json" }, null), Loc("", @"{Documents}\VRS-TelemetryLogger", new[] { "settings.ini" }, null) },
                 Parts = new[]
                 {
-                    Part("vrs", "Einstellungen, Overlays, Tasten", "Settings, overlays, controls", true,
+                    Part("vrs", "Einstellungen, Overlays, Tasten", "Settings, overlays, controls", false,
                         Loc("one", @"{Documents}\VrsOne", new[] { "*.json" }, null),
                         Loc("logger", @"{Documents}\VRS-TelemetryLogger", new[] { "settings.ini" }, null),
                         Loc("own", @"{Choose}\VRS", null, BrowserCache))
@@ -534,10 +537,10 @@ namespace IRacingBackup
             // Bekannt aus einem Prüfbericht (iTelemetry 5.0.2), der Speicherort noch nicht.
             new AppDefinition
             {
-                Id = "itelemetry", Name = "iTelemetry",
+                Id = "itelemetry", Name = "iTelemetry", NoBackupNeeded = true,
                 Processes = new[] { "iTelemetry" },
                 UninstallPattern = @"^iTelemetry", SearchPattern = "itelemetry",
-                Parts = new[] { Part("itelemetry", "Einstellungen", "Settings", true, Loc("own", @"{Choose}\iTelemetry", null, BrowserCache)) }
+                Parts = new[] { Part("itelemetry", "Einstellungen", "Settings", false, Loc("own", @"{Choose}\iTelemetry", null, BrowserCache)) }
             },
             new AppDefinition
             {

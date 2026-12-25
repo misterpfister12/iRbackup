@@ -437,8 +437,8 @@ namespace IRacingBackup
                 rows.Add(new Row
                 {
                     PartId = part.Part.Id, Text = main ? part.App.Name + " – " + part.Part.Title : "        + " + part.Part.Title,
-                    Status = part.Files == 0 ? part.Part.Locations.All(l => _engine.Resolver.IsUnset(l.Template)) ? L.T("Ordner unbekannt", "folder unknown") : L.T("keine Sicherung nötig", "no backup needed") : !main ? ""
-                        : L.T("gefunden", "found") + (part.App.Verified ? "" : L.T(", ungeprüft", ", unverified")),
+                    Status = part.Files == 0 ? !part.App.NoBackupNeeded && part.Part.Locations.All(l => _engine.Resolver.IsUnset(l.Template)) ? L.T("Ordner unbekannt", "folder unknown") : L.T("keine Sicherung nötig", "no backup needed") : !main ? ""
+                        : part.App.NoBackupNeeded ? L.T("keine Sicherung nötig", "no backup needed") : L.T("gefunden", "found") + (part.App.Verified ? "" : L.T(", ungeprüft", ", unverified")),
                     Version = main ? part.Version : "", Size = part.Size, Enabled = part.Files > 0
                 });
             }
