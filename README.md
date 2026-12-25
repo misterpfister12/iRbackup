@@ -39,7 +39,7 @@ The script runs all tests and then creates `dist\iRbackup.exe`.
 
 ## Supported programs
 
-⬜ becomes ✅ once somebody has backed up **and** restored a program on a real PC and the program then worked with the restored settings. Nothing has passed this test yet.
+⬜ becomes ✅ once somebody has backed up **and** restored a program on a real PC and the program then worked with the restored settings.
 
 The maintainer owns a **Simucube** wheelbase and can test that one. **Fanatec, MOZA, Asetek, Simagic and other hardware cannot be tested by the maintainer**, so your help is needed there. [Report a test result](../../issues/new?template=test_result.yml)
 
@@ -53,7 +53,7 @@ The maintainer owns a **Simucube** wheelbase and can test that one. **Fanatec, M
 
 | Tested | Program | Storage location | Who can test |
 |:---:|---|---|---|
-| ⬜ | Simucube Tuner | checked on a real installation | maintainer |
+| ✅ | Simucube Tuner | checked on a real installation | maintainer |
 | ⬜ | Simucube 2 True Drive | checked on a real installation | maintainer |
 | ⬜ | Fanatec App / FanaLab | from documentation or source code | **testers wanted** |
 | ⬜ | MOZA Pit House | from documentation or source code | **testers wanted** |
@@ -70,8 +70,8 @@ The maintainer owns a **Simucube** wheelbase and can test that one. **Fanatec, M
 
 | Tested | Program | Storage location | Who can test |
 |:---:|---|---|---|
-| ⬜ | RaceLab | checked on a real installation | anyone |
-| ⬜ | SimHub | checked on a real installation | anyone |
+| ✅ | RaceLab | checked on a real installation | anyone |
+| ✅ | SimHub | checked on a real installation | anyone |
 | ⬜ | Z1 Dashboard | checked on a real installation | anyone |
 | ⬜ | Garage 61 | checked on a real installation | anyone |
 | ⬜ | iTelemetry | unknown, folder must be chosen | **testers wanted** |
@@ -100,7 +100,7 @@ The maintainer owns a **Simucube** wheelbase and can test that one. **Fanatec, M
 
 | Tested | Program | Storage location | Who can test |
 |:---:|---|---|---|
-| ⬜ | OBS Studio | checked on a real installation | anyone |
+| ✅ | OBS Studio | checked on a real installation | anyone |
 | ⬜ | Stream Deck | checked on a real installation | anyone |
 | ⬜ | SteelSeries GG | checked on a real installation | anyone |
 | ⬜ | NVIDIA | checked on a real installation | anyone |

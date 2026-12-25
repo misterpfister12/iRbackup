@@ -1,5 +1,5 @@
 > [!WARNING]
-> **Very early preview.** This project only started on 24 December 2026. No program has passed a full backup-and-restore test on a real PC yet. Always keep a second backup.
+> **Very early preview.** This project only started on 24 December 2026. Only a few programs have passed a full backup-and-restore test on a real PC so far, see the table in the README. Always keep a second backup.
 
 Download **iRbackup.exe** below and start it. There is no installer. It needs Windows 11.
 
