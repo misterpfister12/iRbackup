@@ -5,6 +5,10 @@ Download **iRbackup.exe** below and start it. There is no installer. It needs Wi
 
 The EXE is not signed, so Windows SmartScreen may warn on first start. It was built and tested by GitHub directly from the source code of this version.
 
+## New in this version
+
+- Garage 61, VRS One, Coach Dave Delta, Trading Paints and iTelemetry are no longer ticked by default, because their data belongs to your online account. The program list records version and, where readable, user name. If you want to keep local settings such as VRS overlays, tick them by hand.
+
 ## What it can do
 
 - Back up and restore iRacing and up to 39 companion programs, each ticked separately
@@ -18,4 +22,4 @@ Fanatec, MOZA, Asetek, Simagic and other hardware cannot be tested by the mainta
 
 ---
 
-🇩🇪 **Sehr frühe Vorschau.** `iRbackup.exe` unten herunterladen und starten, eine Installation ist nicht nötig. Windows kann beim ersten Start warnen, weil die EXE nicht signiert ist. Bitte immer ein zweites Backup behalten. Ein vergessenes Passwort lässt sich nicht wiederherstellen. Testergebnisse sind sehr willkommen, auch auf Deutsch.
+🇩🇪 **Sehr frühe Vorschau.** `iRbackup.exe` unten herunterladen und starten, eine Installation ist nicht nötig. Windows kann beim ersten Start warnen, weil die EXE nicht signiert ist. Bitte immer ein zweites Backup behalten. Ein vergessenes Passwort lässt sich nicht wiederherstellen. Testergebnisse sind sehr willkommen, auch auf Deutsch. Neu: Online-Dienste wie Garage 61 und VRS One sind nicht mehr vorausgewählt; die Programmliste erfasst Version und, wenn lesbar, den Login-Namen.

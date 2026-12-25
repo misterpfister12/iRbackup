@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.3.1 Preview – not yet released
+## 1.3.1 Preview – 25 December 2026
 
 - Garage 61, VRS One, Coach Dave Delta, Trading Paints and iTelemetry are no longer ticked by default. The program list records their installation, version and, where readable, user name.
 
